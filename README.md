@@ -36,6 +36,7 @@ CMakeModules bundles CMake modules and toolchain files.
         <li><a href="#toolchain-clang">toolchain-clang</a></li>
         <li><a href="#toolchain-gcc--toolchain-gcc-12">toolchain-gcc--toolchain-gcc-12</a></li>
         <li><a href="#toolchain-x86_64-w64-mingw32-gcc">toolchain-x86_64-w64-mingw32-gcc</a></li>
+        <li><a href="#toolchain-x86_64-w64-mingw32-gcc-xpack">toolchain-x86_64-w64-mingw32-gcc-xpack</a></li>
       </ul>
   </ol>
 </details>
@@ -67,7 +68,7 @@ add_include_what_you_must_target(MDUIncludeWhatYouMust TARGET MDU::MDU EXCLUDE_H
 ```
 
 ### build_qt
-Build [Qt6](https://www.qt.io/) from source. For more information, please read the article [Building Qt 6 from Git](https://wiki.qt.io/Building_Qt_6_from_Git) on the official wiki.
+Build [Qt6](https://www.qt.io/) from source. For more information, please read the article [Building Qt 6 from Git](https://wiki.qt.io/Building_Qt_6_from_Git) on the official wiki. The Qt configuration defaults to `CMAKE_FIND_PACKAGE_TARGETS_GLOBAL=TRUE` to avoid imported target scope conflicts. Override it using `CMAKE_OPTIONS` if needed.
 ```cmake
 build_qt(<version> MODULES [modules...] CMAKE_OPTIONS [cmake_options...])
 
@@ -181,4 +182,7 @@ Toolchain file to build x86_64 target with Clang.
 Toolchain file to build x86_64 target with GCC / GCC 12.
 
 ### toolchain-x86_64-w64-mingw32-gcc
-Toolchain file to cross-compile x86_64 target with [mingw-w64](https://packages.ubuntu.com/jammy/mingw-w64). This file specifically targets [Ubuntu 22.04](https://releases.ubuntu.com/jammy).
+Toolchain file to cross-compile x86_64 target with [mingw-w64](https://packages.ubuntu.com/resolute/mingw-w64).
+
+### toolchain-x86_64-w64-mingw32-gcc-xpack
+Toolchain file to cross-compile x86_64 target with [mingw-w64-gcc-xpack](https://github.com/xpack-dev-tools/mingw-w64-gcc-xpack).
