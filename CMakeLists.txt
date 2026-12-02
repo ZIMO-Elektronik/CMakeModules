@@ -45,5 +45,9 @@ endif()
 if(BUILD_TESTING
    AND PROJECT_IS_TOP_LEVEL
    AND CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
+  # Dependencies should reuse this checkout rather than add another copy
+  FetchContent_Declare(CMakeModules SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}
+                                    SOURCE_SUBDIR cmake)
+  FetchContent_MakeAvailable(CMakeModules)
   add_subdirectory(tests)
 endif()

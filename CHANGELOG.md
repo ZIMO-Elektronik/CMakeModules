@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.0
+- Add `x86_64-w64-mingw32-gcc-xpack` toolchain file
+
 ## 0.13.0
 - Add `Findappimagetool` file
 - Update to CPM 0.43.2
@@ -70,7 +73,7 @@
 - `version_from_git` defaults to 0.0.0 if `git describe --tags` errors 
 
 ## 0.4.0
-- Add `x86_64-w64-mingw32` toolchain file
+- Add `x86_64-w64-mingw32-gcc` toolchain file
 
 ## 0.3.0
 - Add `add_clang_format_target`
